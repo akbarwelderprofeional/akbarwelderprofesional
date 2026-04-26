@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Akbar Marking - Welder Profesional</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css"
+    />
+
+    <style>
+      /* ================== VARIABLES & RESET ================== */
+      :root {
+        --bg-dark: #0b1120;
+        --bg-card: rgba(30, 41, 59, 0.7);
+        --accent: #f97316; /* Orange Las */
+        --accent-hover: #ea580c;
+        --text-main: #ffffff; /* Dibuat putih bersih */
+        --text-muted: #e2e8f0; /* Dibuat jauh lebih terang dari sebelumnya agar terbaca jelas */
+        --glass-border: rgba(255, 255, 255, 0.08);
+        --glow: 0 0 20px rgba(249, 115, 22, 0.4);
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: var(--bg-dark);
+        color: var(--text-main);
+        overflow-x: hidden;
+        background-image:
+          radial-gradient(
+            circle at 15% 50%,
+            rgba(249, 115, 22, 0.05),
+            transparent 25%
+          ),
+          radial-gradient(
+            circle at 85% 30%,
+            rgba(56, 189, 248, 0.03),
+            transparent 25%
+          );
+      }
+
+      p {
+        color: var(
+          --text-muted
+        ) !important; /* Memaksa semua paragraf pakai warna terang */
+      }
+
+      /* ================== GLASSMORPHISM & UTILITIES ================== */
+      .glass-panel {
+        background: var(--bg-card);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+        transition: all 0.3s ease;
+      }
+
+      .glass-panel:hover {
+        border-color: rgba(249, 115, 22, 0.3);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .text-accent {
+        color: var(--accent) !important;
+      }
+      .bg-accent {
+        background-color: var(--accent) !important;
+      }
+
+      /* ================== NAVBAR ================== */
+      .navbar {
+        background: rgba(11, 17, 32, 0.85) !important;
+        backdrop-filter: blur(15px);
+        border-bottom: 1px solid var(--glass-border);
+        padding: 15px 0;
+        transition: all 0.3s ease;
+      }
+      .navbar-brand {
+        font-weight: 800;
+        font-size: 1.5rem;
+        letter-spacing: 1px;
+      }
+      .nav-link {
+        color: var(--text-main) !important;
+        font-weight: 500;
+        margin: 0 12px;
+        position: relative;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: var(--accent);
+        transition: width 0.3s;
+      }
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+
+      /* ================== HERO SECTION ================== */
+      #home {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding-top: 100px;
+        position: relative;
+      }
+      .hero-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        line-height: 1.2;
+      }
+      .hero-img-wrapper {
+        position: relative;
+        display: inline-block;
+      }
+      .hero-img {
+        width: 100%;
+        max-width: 400px;
+        border-radius: 30px;
+        border: 2px solid var(--glass-border);
+        box-shadow: var(--glow);
+        animation: float 5s ease-in-out infinite;
+        object-fit: cover;
+        cursor: pointer; /* Memberi tahu user kalau bisa diklik */
+      }
+      .experience-badge {
+        position: absolute;
+        bottom: 20px;
+        left: -20px;
+        background: var(--accent);
+        padding: 15px 20px;
+        border-radius: 15px;
+        font-weight: 700;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        animation: float 5s ease-in-out infinite reverse;
+        pointer-events: none; /* Agar tidak ganggu klik gambar */
+      }
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      /* ================== BUTTONS ================== */
+      .btn-custom {
+        background: linear-gradient(135deg, var(--accent), #c2410c);
+        color: #fff;
+        font-weight: 600;
+        padding: 12px 30px;
+        border-radius: 50px;
+        border: none;
+        transition: all 0.3s ease;
+      }
+      .btn-custom:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--glow);
+        color: #fff;
+      }
+      .btn-outline-custom {
+        border: 2px solid var(--glass-border);
+        color: var(--text-main);
+        font-weight: 600;
+        padding: 10px 28px;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+      }
+      .btn-outline-custom:hover {
+        border-color: var(--accent);
+        background: rgba(249, 115, 22, 0.1);
+        color: #fff;
+      }
+
+      /* ================== SERVICES & FEATURES ================== */
+      .icon-box {
+        width: 60px;
+        height: 60px;
+        background: rgba(249, 115, 22, 0.1);
+        color: var(--accent);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        border: 1px solid rgba(249, 115, 22, 0.2);
+      }
+
+      /* ================== GALLERY ================== */
+      .gallery-item {
+        position: relative;
+        border-radius: 15px;
+        overflow: hidden;
+        border: 1px solid var(--glass-border);
+        height: 280px;
+        cursor: zoom-in; /* Cursor berubah jadi kaca pembesar */
+      }
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+      .gallery-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to top, rgba(11, 17, 32, 0.9), transparent);
+        display: flex;
+        align-items: flex-end;
+        padding: 20px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none; /* Overlay tidak ganggu klik gambar */
+      }
+      .gallery-item:hover img {
+        transform: scale(1.1);
+      }
+      .gallery-item:hover .gallery-overlay {
+        opacity: 1;
+      }
+
+      /* ================== FOOTER ================== */
+      footer {
+        background: #060a14;
+        border-top: 1px solid var(--glass-border);
+        padding-top: 60px;
+      }
+
+      /* ================== RESPONSIVE MEDIA QUERIES ================== */
+      @media (max-width: 991px) {
+        .hero-title {
+          font-size: 2.8rem;
+        }
+        .experience-badge {
+          left: 10px;
+          bottom: 10px;
+          font-size: 0.9rem;
+          padding: 10px 15px;
+        }
+        .navbar-collapse {
+          background: var(--bg-dark);
+          padding: 20px;
+          border-radius: 10px;
+          border: 1px solid var(--glass-border);
+          margin-top: 10px;
+        }
+      }
+      @media (max-width: 576px) {
+        .hero-title {
+          font-size: 2.2rem;
+        }
+        #home {
+          padding-top: 120px;
+          text-align: center;
+        }
+        .btn-custom,
+        .btn-outline-custom {
+          width: 100%;
+          margin-bottom: 10px;
+        }
+        .experience-badge {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body data-bs-spy="scroll" data-bs-target=".navbar" data-bs-offset="100">
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+      <div class="container">
+        <a class="navbar-brand" href="#home">
+          <i class="fa-solid fa-fire-flame-curved text-accent me-2"></i
+          >Akbar<span class="text-white">Welding</span>
+        </a>
+        <button
+          class="navbar-toggler border-0 shadow-none"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <i class="fa-solid fa-bars-staggered text-light fs-3"></i>
+        </button>
+        <div
+          class="collapse navbar-collapse justify-content-end"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav align-items-center">
+            <li class="nav-item">
+              <a class="nav-link" href="#home">Beranda</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#profil">Profil</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#layanan">Layanan</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#galeri">Galeri Project</a>
+            </li>
+            <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+              <a class="btn btn-custom btn-sm px-4 py-2" href="#kontak"
+                >Hubungi Saya</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section id="home">
+      <div class="container">
+        <div class="row align-items-center flex-column-reverse flex-lg-row">
+          <div
+            class="col-lg-6 col-md-12 mt-5 mt-lg-0"
+            data-aos="fade-up"
+            data-aos-duration="1200"
+          >
+            <div
+              class="d-inline-block px-3 py-1 rounded-pill mb-3"
+              style="
+                background: rgba(249, 115, 22, 0.1);
+                border: 1px solid rgba(249, 115, 22, 0.3);
+              "
+            >
+              <span class="text-accent fw-bold"
+                ><i class="fa-solid fa-bolt me-2"></i>Selamat Datang di Website
+                Jasa Las</span
+              >
+            </div>
+            <h1 class="hero-title mb-3">
+              Halo, Saya <br /><span class="text-accent">Akbar Marking</span>
+            </h1>
+            <h3
+              class="fw-light mb-4 d-flex align-items-center justify-content-lg-start justify-content-center"
+            >
+              <span class="text-white">Welder Profesional</span>
+              <span class="mx-3 text-glass">|</span>
+              <i class="fa-solid fa-location-dot text-accent me-2"></i>
+              <span class="fs-5 text-white">Luwu, Sulsel</span>
+            </h3>
+            <p class="mb-5 pe-lg-5 fs-5">
+              Spesialis pengelasan presisi tinggi. Menghasilkan konstruksi besi
+              dan baja yang kuat, rapi, dan estetis untuk segala kebutuhan
+              proyek Anda.
+            </p>
+            <div
+              class="d-flex flex-wrap justify-content-lg-start justify-content-center gap-3"
+            >
+              <a href="#galeri" class="btn btn-custom"
+                ><i class="fa-solid fa-images me-2"></i> Lihat Galeri</a
+              >
+              <a href="#kontak" class="btn btn-outline-custom"
+                ><i class="fa-regular fa-comment-dots me-2"></i> Konsultasi</a
+              >
+            </div>
+          </div>
+          <div
+            class="col-lg-6 col-md-12 text-center"
+            data-aos="zoom-in"
+            data-aos-duration="1500"
+          >
+            <div class="hero-img-wrapper">
+              <a
+                href="profil.png"
+                class="glightbox"
+                data-title="Akbar Marking - Welder Profesional"
+              >
+                <img src="profil.png" alt="Akbar Marking" class="hero-img" />
+              </a>
+              <div class="experience-badge">
+                <h4 class="mb-0 text-white">100+</h4>
+                <small class="fw-normal text-white">Proyek Selesai</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="profil" class="py-5 mt-5">
+      <div class="container py-5">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-5" data-aos="fade-right">
+            <div class="glass-panel p-3">
+              <a
+                href="saya.png"
+                class="glightbox"
+                data-title="Profil Akbar Marking"
+              >
+                <img
+                  src="saya.png"
+                  alt="Profil Akbar Marking"
+                  class="img-fluid rounded-4 w-100"
+                  style="object-fit: cover; height: 400px; cursor: pointer"
+                />
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-7" data-aos="fade-left">
+            <h6 class="text-accent fw-bold text-uppercase tracking-wider">
+              Tentang Saya
+            </h6>
+            <h2 class="fw-bold mb-4 display-6">
+              Dedikasi Pada Setiap
+              <span class="text-accent">Sambungan Las</span>
+            </h2>
+            <p class="fs-5 mb-4" style="line-height: 1.8">
+              Nama saya <strong class="text-white">Akbar Marking</strong>,
+              seorang Welder Profesional yang berdomisili di Kecamatan Bua,
+              Kabupaten Luwu, Sulawesi Selatan.
+            </p>
+            <p class="mb-5" style="line-height: 1.8">
+              Saya mengutamakan kualitas, kekuatan, dan ketelitian dalam setiap
+              pengerjaan. Mulai dari proyek skala kecil untuk rumah tangga
+              hingga konstruksi baja berat, saya memastikan hasil akhir yang
+              aman dan tahan lama.
+            </p>
+
+            <div class="row g-4">
+              <div class="col-sm-6">
+                <div class="d-flex align-items-center glass-panel p-3">
+                  <i
+                    class="fa-solid fa-map-location-dot fs-1 text-accent me-3"
+                  ></i>
+                  <div>
+                    <h6 class="mb-0 fw-bold text-white">Area Layanan</h6>
+                    <small>Luwu & Sekitarnya</small>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="d-flex align-items-center glass-panel p-3">
+                  <i
+                    class="fa-solid fa-shield-halved fs-1 text-accent me-3"
+                  ></i>
+                  <div>
+                    <h6 class="mb-0 fw-bold text-white">Kualitas</h6>
+                    <small>Standar Profesional</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="layanan" class="py-5" style="background: rgba(0, 0, 0, 0.3)">
+      <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h6 class="text-accent fw-bold text-uppercase">Spesialisasi</h6>
+          <h2 class="fw-bold">
+            Layanan <span class="text-accent">Pengelasan</span>
+          </h2>
+        </div>
+        <div class="row g-4">
+          <div
+            class="col-md-6 col-lg-4"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <div class="glass-panel p-4 h-100">
+              <div class="icon-box"><i class="fa-solid fa-house"></i></div>
+              <h4 class="fw-bold mb-3 text-white">Kanopi & Atap</h4>
+              <p>
+                Pembuatan kanopi baja ringan, besi hollow, hingga spandek untuk
+                garasi atau teras dengan desain modern.
+              </p>
+            </div>
+          </div>
+          <div
+            class="col-md-6 col-lg-4"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <div class="glass-panel p-4 h-100">
+              <div class="icon-box">
+                <i class="fa-solid fa-door-closed"></i>
+              </div>
+              <h4 class="fw-bold mb-3 text-white">Pagar & Teralis</h4>
+              <p>
+                Desain dan fabrikasi pagar rumah, pintu gerbang, dan teralis
+                jendela yang kokoh untuk keamanan ekstra.
+              </p>
+            </div>
+          </div>
+          <div
+            class="col-md-6 col-lg-4"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          >
+            <div class="glass-panel p-4 h-100">
+              <div class="icon-box"><i class="fa-solid fa-industry"></i></div>
+              <h4 class="fw-bold mb-3 text-white">Konstruksi Baja</h4>
+              <p>
+                Pengerjaan struktur rangka baja untuk gudang, pabrik, atau
+                bangunan komersial lainnya dengan presisi tinggi.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeri" class="py-5">
+      <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h6 class="text-accent fw-bold text-uppercase">Portofolio</h6>
+          <h2 class="fw-bold">
+            Galeri <span class="text-accent">Pengerjaan Project</span>
+          </h2>
+          <p class="mx-auto" style="max-width: 600px">
+            Berikut adalah beberapa dokumentasi dari hasil kerja keras dan
+            proyek pengelasan yang telah diselesaikan dengan baik. Klik gambar
+            untuk memperbesar.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div
+            class="col-md-6 col-lg-6"
+            data-aos="zoom-in"
+            data-aos-delay="100"
+          >
+            <div class="gallery-item shadow">
+              <a
+                href="galeri1.jpeg"
+                class="glightbox"
+                data-gallery="gallery-project"
+              >
+                <img src="galeri1.jpeg" alt="Proyek Las 1" />
+                <div class="gallery-overlay">
+                  <h5 class="text-white fw-bold m-0">
+                    <i class="fa-solid fa-magnifying-glass text-accent me-2"></i
+                    >Perbesar
+                  </h5>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div
+            class="col-md-6 col-lg-6"
+            data-aos="zoom-in"
+            data-aos-delay="200"
+          >
+            <div class="gallery-item shadow">
+              <a
+                href="galeri2.jpeg"
+                class="glightbox"
+                data-gallery="gallery-project"
+              >
+                <img src="galeri2.jpeg" alt="Proyek Las 2" />
+                <div class="gallery-overlay">
+                  <h5 class="text-white fw-bold m-0">
+                    <i class="fa-solid fa-magnifying-glass text-accent me-2"></i
+                    >Perbesar
+                  </h5>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div
+            class="col-md-6 col-lg-6"
+            data-aos="zoom-in"
+            data-aos-delay="300"
+          >
+            <div class="gallery-item shadow">
+              <a
+                href="galeri3.jpeg"
+                class="glightbox"
+                data-gallery="gallery-project"
+              >
+                <img src="galeri3.jpeg" alt="Proyek Las 3" />
+                <div class="gallery-overlay">
+                  <h5 class="text-white fw-bold m-0">
+                    <i class="fa-solid fa-magnifying-glass text-accent me-2"></i
+                    >Perbesar
+                  </h5>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div
+            class="col-md-6 col-lg-6"
+            data-aos="zoom-in"
+            data-aos-delay="400"
+          >
+            <div class="gallery-item shadow">
+              <a
+                href="galeri4.jpeg"
+                class="glightbox"
+                data-gallery="gallery-project"
+              >
+                <img src="galeri4.jpeg" alt="Proyek Las 4" />
+                <div class="gallery-overlay">
+                  <h5 class="text-white fw-bold m-0">
+                    <i class="fa-solid fa-magnifying-glass text-accent me-2"></i
+                    >Perbesar
+                  </h5>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="kontak"
+      class="py-5"
+      style="
+        background: linear-gradient(180deg, transparent, rgba(15, 23, 42, 1));
+      "
+    >
+      <div class="container py-5">
+        <div class="row justify-content-center">
+          <div class="col-lg-10" data-aos="fade-up">
+            <div
+              class="glass-panel p-5 text-center position-relative overflow-hidden"
+            >
+              <div
+                style="
+                  position: absolute;
+                  top: -50px;
+                  right: -50px;
+                  width: 150px;
+                  height: 150px;
+                  background: var(--accent);
+                  filter: blur(80px);
+                  opacity: 0.5;
+                "
+              ></div>
+              <div
+                style="
+                  position: absolute;
+                  bottom: -50px;
+                  left: -50px;
+                  width: 150px;
+                  height: 150px;
+                  background: #38bdf8;
+                  filter: blur(80px);
+                  opacity: 0.3;
+                "
+              ></div>
+
+              <div class="position-relative z-1">
+                <h2 class="fw-bold mb-3 display-5">
+                  Mulai Proyek Anda
+                  <span class="text-accent">Bersama Saya</span>
+                </h2>
+                <p class="fs-5 mb-5 mx-auto" style="max-width: 700px">
+                  Membutuhkan jasa las untuk pengerjaan kanopi, pagar, teralis,
+                  atau konstruksi baja di wilayah Luwu? Jika ingin dikerjakan,
+                  bisa langsung menghubungi saya sekarang.
+                </p>
+
+                <div
+                  class="d-inline-block bg-dark px-4 py-3 rounded-4 border border-secondary mb-4 shadow"
+                >
+                  <h3 class="fw-bold mb-0 text-white">
+                    <i class="fa-solid fa-phone-volume text-accent me-3"></i>+62
+                    822-9223-7038
+                  </h3>
+                </div>
+                <br />
+                <a
+                  href="https://wa.me/6282292237038"
+                  target="_blank"
+                  class="btn btn-custom btn-lg px-5 py-3 fs-5"
+                >
+                  <i class="fa-brands fa-whatsapp fs-4 me-2"></i> Chat Langsung
+                  via WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pb-4">
+      <div class="container">
+        <div class="row gy-4 mb-5">
+          <div class="col-lg-4 col-md-6">
+            <a
+              class="navbar-brand text-white d-block mb-3"
+              href="#home"
+              style="font-size: 1.8rem"
+            >
+              <i class="fa-solid fa-fire-flame-curved text-accent me-2"></i
+              >Akbar<span class="text-accent">Welding</span>
+            </a>
+            <p class="pe-4">
+              Spesialis jasa pengelasan profesional untuk berbagai konstruksi
+              besi dan baja dengan kualitas terjamin.
+            </p>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <h5 class="text-white mb-3">Tautan Cepat</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a
+                  href="#home"
+                  class="text-decoration-none hover-accent text-light"
+                  >Beranda</a
+                >
+              </li>
+              <li class="mb-2">
+                <a
+                  href="#profil"
+                  class="text-decoration-none hover-accent text-light"
+                  >Profil Saya</a
+                >
+              </li>
+              <li class="mb-2">
+                <a
+                  href="#layanan"
+                  class="text-decoration-none hover-accent text-light"
+                  >Layanan Pengelasan</a
+                >
+              </li>
+              <li class="mb-2">
+                <a
+                  href="#galeri"
+                  class="text-decoration-none hover-accent text-light"
+                  >Galeri Proyek</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-4 col-md-12">
+            <h5 class="text-white mb-3">Informasi Kontak</h5>
+            <ul class="list-unstyled">
+              <li class="mb-3">
+                <i class="fa-solid fa-user me-3 text-accent"></i> Akbar Marking
+              </li>
+              <li class="mb-3">
+                <i class="fa-solid fa-location-dot me-3 text-accent"></i> Kec.
+                Bua, Kab. Luwu, Sulawesi Selatan
+              </li>
+              <li class="mb-3">
+                <i class="fa-brands fa-whatsapp me-3 text-accent"></i> +62
+                822-9223-7038
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="text-center border-top border-secondary pt-4 mt-4">
+          <p class="mb-0">
+            &copy; 2026 <strong>Akbar Marking - Welder Profesional</strong>. All
+            Rights Reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <style>
+      .hover-accent:hover {
+        color: var(--accent) !important;
+        padding-left: 5px;
+        transition: all 0.3s ease;
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/mcstudios/glightbox/dist/js/glightbox.min.js"></script>
+
+    <script>
+      // Inisialisasi animasi scroll
+      AOS.init({
+        once: true,
+        offset: 50,
+        duration: 800,
+      });
+
+      // Inisialisasi GLightbox (Untuk efek perbesar gambar)
+      const lightbox = GLightbox({
+        touchNavigation: true,
+        loop: true,
+        autoplayVideos: true,
+        openEffect: "zoom",
+        closeEffect: "fade",
+      });
+
+      // Efek Navbar berubah warna saat di-scroll
+      window.addEventListener("scroll", function () {
+        var navbar = document.querySelector(".navbar");
+        if (window.scrollY > 50) {
+          navbar.style.background = "rgba(11, 17, 32, 0.95) !important";
+          navbar.style.boxShadow = "0 4px 30px rgba(0, 0, 0, 0.5)";
+        } else {
+          navbar.style.background = "rgba(11, 17, 32, 0.85) !important";
+          navbar.style.boxShadow = "none";
+        }
+      });
+    </script>
+  </body>
+</html>
